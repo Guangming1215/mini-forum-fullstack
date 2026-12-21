@@ -29,7 +29,11 @@ function headers(json = true) {
 
 function escapeHtml(s) {
   return String(s).replace(/[&<>"']/g, (c) => ({
-    "&": "&amp;", "<": "&lt;", ">": "&gt;", """: "&quot;", "'": "&#39;"
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    "\"": "&quot;",
+    "\x27": "&#39;"
   }[c]));
 }
 
@@ -53,7 +57,7 @@ async function initAuth() {
 
 function renderAuth() {
   if (currentUser) {
-    authBar.innerHTML = "<span>@" + escapeHtml(currentUser.username) + "</span><button type="button" id="logoutBtn">登出</button>";
+    authBar.innerHTML = "<span>@" + escapeHtml(currentUser.username) + "</span><button type=\"button\" id=\"logoutBtn\">登出</button>";
     document.getElementById("logoutBtn").onclick = () => {
       token = "";
       currentUser = null;
