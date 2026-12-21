@@ -3,14 +3,14 @@
 ## 專案簡介
 具備使用者認證、貼文 CRUD、留言互動與權限控管的互動式全端論壇。
 
-## 系統架構圖
-（階段四部署完成後補上）
-
-## 環境設定與啟動步驟
-（階段二後端完成後補上）
-
-## API 文件摘要
-（階段二後端完成後補上）
-
-## AI 工具使用說明
-（記錄架構討論、除錯與學習輔助摘要）
+## 架構與雲端設定
+Browser (HTML / CSS / JS)
+   │  同網域 HTTPS (https://mini-forum-fullstack.onrender.com)
+   ▼
+Render Web Service (Node.js + Express.js)
+   ├── express.static -> ../frontend
+   ├── /api/auth, /api/posts, /api/comments (JWT Middleware)
+   └── mongoose.connect(MONGODB_URI)
+          │
+          ▼
+MongoDB Atlas (mini_forum, IP Access List: 0.0.0.0/0)
