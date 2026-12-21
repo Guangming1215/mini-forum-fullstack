@@ -36,3 +36,29 @@ Render Web Service (Node.js + Express.js)
           │
           ▼
 MongoDB Atlas (Collections: User / Post / Comment)
+```
+
+---
+
+##環境變數設定
+在 backend/ 目錄下建立 .env 檔案，填入以下變數
+
+PORT=3000
+MONGODB_URI=(你的_MongoDB_Atlas_連線字串)
+JWT_SECRET=(你的_JWT_密鑰)
+CORS_ORIGIN=http://localhost:3000
+
+---
+
+##本機啟動方式
+請依照以下步驟啟動後端伺服器：
+# 1. 進入後端目錄並安裝相依套件
+cd backend
+npm install
+
+# 2. 啟動伺服器（Express 會同步託管 ../frontend）
+npm start
+
+啟動成功後，終端機會顯示 MongoDB Atlas connected 與 Server running on port 3000。
+
+接著請使用瀏覽器開啟 http://localhost:3000 進行操作。
