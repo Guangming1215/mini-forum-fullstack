@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mini Forum</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>Mini Forum</h1>
+    <div id="authBar" class="auth-bar"></div>
+  </header>
+
+  <main class="container">
+    <section id="authPanel" class="card">
+      <div class="tabs">
+        <button type="button" id="tabLogin" class="active">登入</button>
+        <button type="button" id="tabRegister">註冊</button>
+      </div>
+      <form id="authForm">
+        <label id="usernameField" class="hidden">
+          帳號
+          <input type="text" name="username" autocomplete="username" />
+        </label>
+        <label>
+          信箱
+          <input type="email" name="email" required autocomplete="email" />
+        </label>
+        <label>
+          密碼
+          <input type="password" name="password" required autocomplete="current-password" />
+        </label>
+        <button type="submit">送出</button>
+      </form>
+      <p id="authMsg" class="msg"></p>
+    </section>
+
+    <section class="toolbar">
+      <div id="categoryFilter" class="categories">
+        <button type="button" data-cat="" class="active">全部</button>
+        <button type="button" data-cat="閒聊">閒聊</button>
+        <button type="button" data-cat="技術">技術</button>
+        <button type="button" data-cat="發問">發問</button>
+      </div>
+      <button type="button" id="togglePostForm" class="primary hidden">新增貼文</button>
+    </section>
+
+    <section id="postFormPanel" class="card hidden">
+      <h2 id="postFormTitle">發表新貼文</h2>
+      <form id="postForm">
+        <input type="hidden" name="postId" />
+        <label>
+          分類
+          <select name="category">
+            <option value="閒聊">閒聊</option>
+            <option value="技術">技術</option>
+            <option value="發問">發問</option>
+          </select>
+        </label>
+        <label>
+          標題
+          <input type="text" name="title" required />
+        </label>
+        <label>
+          內容
+          <textarea name="content" rows="4" required></textarea>
+        </label>
+        <div class="row">
+          <button type="submit" class="primary">儲存</button>
+          <button type="button" id="cancelPost">取消</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="postsList" class="posts"></section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
